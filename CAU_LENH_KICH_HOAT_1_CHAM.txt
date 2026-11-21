@@ -1,0 +1,6 @@
+CÂU LỆNH KÍCH HOẠT BỘ NÃO (copy dán vào Claude Code / Cowork / Antigravity, đang mở đúng thư mục này)
+
+Hãy đọc CLAUDE.md và INDEX.md trong thư mục này, sau đó bắt đầu nạp Bộ Não Thứ Hai cho tôi theo Skill phan-loai-bo-nao. Làm từng lượt nhỏ: đọc nguồn, lập bảng đề xuất phân loại, chờ tôi gõ OK rồi mới ghi. Tuyệt đối không ghi khi chưa được tôi duyệt. Nếu hộp thư 00_HOP_THU_NHAP đang trống, hãy hướng dẫn tôi cách nạp.
+
+---
+MỖI LẦN NẠP THÊM VỀ SAU, chỉ cần gõ: Phân loại cho tôi vào bộ não
