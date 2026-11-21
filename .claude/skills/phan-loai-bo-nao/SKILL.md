@@ -37,7 +37,7 @@ description: Nạp và phân loại dữ liệu vào Bộ Não Thứ Hai của c
 | Ảnh, video, PDF, Excel gốc | `06_KHO_MEDIA_VA_TAI_LIEU_GOC` | `anh/`, `video/`, `tai-lieu-goc/` |
 
 - Một mẩu thuộc nhiều ngăn thì ghi vào ngăn chính và ghi chú tham chiếu chéo.
-- Ảnh và video: xem nội dung (nếu đọc được), nếu không thì dựa vào tên và hỏi Anh/Chị mô tả ngắn.
+- Ảnh và video: **AI BẮT BUỘC tự mở xem nội dung ảnh/video** (hoặc đọc khung hình/thông tin file nếu môi trường không phát được video) và **LUÔN TỰ ĐỀ XUẤT SẴN tên file mới hoàn chỉnh** theo chuẩn `yyyy-mm-dd_nhom_mo-ta-ngan.duoi` kèm 1 dòng mô tả ngắn về nội dung AI nhìn thấy. **KHÔNG bắt Anh/Chị phải tự nghĩ tên** — Anh/Chị chỉ việc nhìn bảng đề xuất rồi gõ "OK" cho nhanh; nếu tên nào chưa ưng ý Anh/Chị sẽ báo chỉnh lại sau.
 - Mẩu mơ hồ hoặc thiếu: đưa vào mục **"Cần Anh/Chị xác nhận"**, không đoán.
 - Thông tin nhạy cảm (mật khẩu, số tài khoản, CCCD, số thẻ): **không đề xuất ghi**, nhắc nên giữ ở nơi an toàn.
 
@@ -50,9 +50,10 @@ LƯỢT 1/N · Em đã đọc: [liệt kê nguồn]
 | # | Thông tin (tóm tắt) | Đưa vào ngăn / file | Từ khóa |
 | 1 | ...                 | 02 / danh_muc_san_pham_va_bang_gia.md | giá, gói cơ bản |
 
-ĐỔI TÊN FILE (nếu có):
-| File gốc | Tên mới | Cất vào |
-| IMG_9382.jpg | 2026-11-21_san-pham_banner-khoa-hoc.jpg | 06/anh/ |
+ĐỔI TÊN FILE ẢNH / VIDEO / TÀI LIỆU (em đã xem nội dung và đề xuất sẵn):
+| # | File gốc | Tên mới em đề xuất | Nội dung em nhìn thấy | Cất vào |
+| A1 | IMG_9382.jpg | 2026-11-21_san-pham_banner-khoa-hoc.jpg | Ảnh banner khóa học | 06/anh/ |
+| V1 | zalo_01.mp4 | 2026-11-21_thuong-hieu_video-gioi-thieu.mp4 | Video giới thiệu sản phẩm | 06/video/ |
 
 CẦN ANH/CHỊ XÁC NHẬN: [câu hỏi nếu có]
 
