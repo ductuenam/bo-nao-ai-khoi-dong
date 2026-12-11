@@ -1,6 +1,16 @@
-CÂU LỆNH KÍCH HOẠT BỘ NÃO (copy dán vào Claude Code / Cowork / Antigravity, đang mở đúng thư mục này)
+CÂU LỆNH CÀI / CẬP NHẬT BỘ NÃO v3 (dán vào Claude Code / Cowork / Antigravity, đang mở đúng thư mục bộ não của Anh/Chị)
 
-Hãy đọc CLAUDE.md và INDEX.md trong thư mục này, sau đó bắt đầu nạp Bộ Não Thứ Hai cho tôi theo Skill phan-loai-bo-nao. Làm từng lượt nhỏ: đọc nguồn, lập bảng đề xuất phân loại, chờ tôi gõ OK rồi mới ghi. Tuyệt đối không ghi khi chưa được tôi duyệt. Nếu hộp thư 00_HOP_THU_NHAP đang trống, hãy hướng dẫn tôi cách nạp.
+Bản đầy đủ nằm trong CAU_LENH_CAI.md của kho. Chạy lại câu này về sau = cập nhật.
+
+Hãy cài hoặc cập nhật Bộ Não AI Khởi Động cho thư mục tôi đang mở, theo đúng các bước sau.
+1. Tải https://github.com/ductuenam/bo-nao-ai-khoi-dong/archive/refs/heads/main.zip vào THƯ MỤC TẠM của máy (không tải vào thư mục tôi đang mở), rồi giải nén ở đó. Windows dùng PowerShell (Invoke-WebRequest, Expand-Archive). Mac dùng curl và unzip. Không cần git, Python hay quyền quản trị.
+2. Mở tệp CAI_DAT.md trong thư mục vừa giải nén, đọc hết và làm đúng từng bước trong đó. Thư mục tôi đang mở là nơi cài; thư mục giải nén chỉ để đọc. Tuyệt đối không xóa hay đè dữ liệu có sẵn của tôi: tệp nào đã có thì giữ, tệp nào chưa có thì mới tạo, và sao lưu trước khi sửa bất cứ tệp nào.
+3. Nếu thư mục này đã là bản mới nhất thì chỉ báo "ĐÃ LÀ BẢN MỚI NHẤT" và không đổi gì cả.
+4. Nói chuyện với tôi bằng tiếng Việt đời thường, xưng "em", gọi tôi là "Anh/Chị". Ở đầu MỖI báo cáo, hãy ghi khối TIẾN ĐỘ gồm: phần trăm toàn bộ, phần trăm của việc đang làm, số câu hỏi đang chờ tôi, và việc tiếp theo.
+5. Làm xong thì dọn thư mục giải nén ở thư mục tạm, in bảng kiểm (đã có gì, phiên bản, đã sao lưu gì) và đưa tôi 3 câu để thử ngay.
 
 ---
-MỖI LẦN NẠP THÊM VỀ SAU, chỉ cần gõ: Phân loại cho tôi vào bộ não
+SAU KHI CÀI, MỖI LẦN NẠP THÊM, chỉ cần gõ một trong:
+  Nạp bộ não từ thư mục <đường dẫn>
+  nạp tiếp
+  Phân loại cho tôi vào bộ não

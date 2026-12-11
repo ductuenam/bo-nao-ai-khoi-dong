@@ -1,92 +1,81 @@
 ---
 name: phan-loai-bo-nao
-description: Nạp và phân loại dữ liệu vào Bộ Não Thứ Hai của chủ sở hữu. Dùng khi Anh/Chị nói "phân loại cho tôi vào bộ não", "nạp bộ não", "phân loại tiếp", "tiếp tục", hoặc khi dán link website, đoạn văn, bảng giá, hoặc thả file vào 00_HOP_THU_NHAP. Làm từng lượt, luôn đề xuất và chờ duyệt trước khi ghi.
+description: Nạp và phân loại dữ liệu vào Bộ Não Thứ Hai của chủ sở hữu. Dùng khi Anh/Chị nói "phân loại cho tôi vào bộ não", "nạp bộ não", "nạp bộ não từ thư mục <đường dẫn>", "phân loại tiếp", "nạp tiếp", "tiếp tục", hoặc khi dán link website, đoạn văn, bảng giá, hoặc thả tệp vào 00_HOP_THU_NHAP. Khảo sát, lập bản đồ phân loại để duyệt một lần, rồi tự chạy theo lô.
+metadata:
+  nguon: bo-nao-ai-khoi-dong
+  phien_ban: 3.0.0
 ---
 
-# SKILL: Phân loại vào Bộ Não (4 mảnh)
+# SKILL: Phân loại vào Bộ Não (v3, 4 mảnh)
 
 ## 1. KHI NÀO GỌI (Trigger)
-- Anh/Chị nói: "phân loại cho tôi vào bộ não", "nạp bộ não", "xếp giúp tôi", "phân loại tiếp", "tiếp tục".
+- Anh/Chị nói: "phân loại cho tôi vào bộ não", "nạp bộ não", "xếp giúp tôi", "phân loại tiếp", "nạp tiếp", "tiếp tục".
+- Anh/Chị nói **"Nạp bộ não từ thư mục <đường dẫn>"** (Windows `D:\Tai lieu`, Mac `/Users/ten/Tai lieu`) hoặc đưa đường dẫn một tệp.
 - Anh/Chị dán link website, đoạn giới thiệu, bảng giá, bài viết, tin nhắn.
-- Có file mới trong `00_HOP_THU_NHAP/` (trừ `HUONG_DAN_BO_TAI_LIEU_VAO_DAY.md`).
+- Có tệp mới trong `00_HOP_THU_NHAP/` (trừ các tệp hướng dẫn/điều khiển: `HUONG_DAN_BO_TAI_LIEU_VAO_DAY.md`, `CAU_HOI_CHO.md`, `TIEN_DO_NAP.md`).
+- "nạp tiếp" mà có `00_HOP_THU_NHAP/TIEN_DO_NAP.md` đang dở: đọc nó và làm tiếp đúng chỗ dừng, không khảo sát lại từ đầu.
 
 ## 2. ĐỌC TỪ ĐÂU (Input)
-1. `00_HOP_THU_NHAP/`: mọi file thô (Word, PDF, Excel, ảnh, video, txt, md).
-2. Nội dung Anh/Chị gõ hoặc dán trong khung chat.
-3. Link website: tự truy cập đọc. Nếu không đọc được (bị chặn, cần đăng nhập), nói rõ và xin Anh/Chị dán nội dung vào chat.
-4. `INDEX.md` và `NHAT_KY_PHAN_LOAI.md` để biết bộ não đang có gì và tránh nạp trùng.
+1. **Hộp thư** `00_HOP_THU_NHAP/`: mọi tệp thô (Word, PDF, Excel, ảnh, video, txt, md).
+2. **Nội dung dán** trong khung chat.
+3. **Link web**: tự truy cập đọc; không đọc được (bị chặn, cần đăng nhập) thì nói rõ và xin Anh/Chị dán nội dung.
+4. **Đường dẫn thư mục/tệp bất kỳ trên máy.** Thư mục này là **NGUỒN CHỈ ĐỌC**: tuyệt đối không ghi, không đổi tên, không di chuyển, không xóa, không tạo tệp ở đó.
+5. `INDEX.md` và `NHAT_KY_PHAN_LOAI.md` để biết bộ não đang có gì, tránh nạp trùng.
 
 ## 3. CÁC BƯỚC CHUẨN (SOP)
 
-### Bước 1. Kiểm kê và chia lượt
-- Liệt kê nguồn đang chờ: file trong hộp thư, nội dung trong chat, link.
-- Nếu nhiều nguồn, **chia thành các lượt nhỏ** (mỗi lượt tối đa khoảng 5 nguồn hoặc một nhóm cùng chủ đề). Báo: "Có N nguồn, em xử lý làm X lượt. Lượt 1 gồm...".
-- Nếu hộp thư trống và chat chưa có gì: hướng dẫn 3 cách nạp (thả file / dán link / gõ thông tin) rồi dừng.
+### Bước 1. Khảo sát (chỉ đọc, chưa ghi gì vào bộ não)
+- Đếm tệp theo loại (văn bản, bảng tính, PDF, ảnh, video, khác), tổng dung lượng, các thư mục con chính.
+- **Bỏ qua:** tệp tạm (`~$*`, `*.tmp`, `Thumbs.db`, `.DS_Store`), `.git`, `node_modules`, bộ cài (`*.exe`, `*.msi`, `*.dmg`, `*.iso`, `*.zip` lớn của phần mềm). Báo số tệp bỏ qua.
+- **Tệp nghi nhạy cảm** (tên có mật khẩu/password, `.env`, `CCCD`, `CMND`, số tài khoản, thẻ, danh sách khách, sao kê): chỉ ghi TÊN vào danh sách "nhạy cảm, em không mở", KHÔNG mở, KHÔNG đọc nội dung.
+- Nguồn là hộp thư/chat/link: kiểm kê tương tự, ngắn hơn.
 
-### Bước 2. Bóc tách lượt hiện tại
-- Đọc nguồn của lượt này, tách thành từng **mẩu thông tin** có ý nghĩa.
-- Gán mỗi mẩu vào đúng ngăn:
-
-| Loại thông tin | Ngăn | File đích |
-| :-- | :-- | :-- |
-| Hồ sơ Founder, kinh nghiệm, thế mạnh, câu chuyện, sứ mệnh, thương hiệu | `01_CA_NHAN_VA_THUONG_HIEU` | `ho_so_founder_va_thuong_hieu.md` |
-| Sản phẩm, dịch vụ, gói, bảng giá, ưu đãi, chính sách, bảo hành | `02_SAN_PHAM_VA_BANG_GIA` | `danh_muc_san_pham_va_bang_gia.md` |
-| Khách hàng mục tiêu, nỗi đau, phản đối, câu hỏi hay gặp | `03_KHACH_HANG_MUC_TIEU` | `chan_dung_khach_hang_va_faq.md` |
-| Cách xưng hô, từ ngữ đặc trưng, từ cấm, bài viết mẫu | `04_GIONG_VAN_VA_NGON_TU` | `quy_chuan_giong_van_va_tu_cam.md` |
-| Quy trình làm việc, kịch bản tư vấn, biểu mẫu | `05_QUY_TRINH_VA_CONG_VIEC` | `quy_trinh_va_kich_ban_chuan.md` |
-| Ảnh, video, PDF, Excel gốc | `06_KHO_MEDIA_VA_TAI_LIEU_GOC` | `anh/`, `video/`, `tai-lieu-goc/` |
-
-- Một mẩu thuộc nhiều ngăn thì ghi vào ngăn chính và ghi chú tham chiếu chéo.
-- Ảnh và video: **AI BẮT BUỘC tự mở xem nội dung ảnh/video** (hoặc đọc khung hình/thông tin file nếu môi trường không phát được video) và **LUÔN TỰ ĐỀ XUẤT SẴN tên file mới hoàn chỉnh** theo chuẩn `yyyy-mm-dd_nhom_mo-ta-ngan.duoi` kèm 1 dòng mô tả ngắn về nội dung AI nhìn thấy. **KHÔNG bắt Anh/Chị phải tự nghĩ tên** — Anh/Chị chỉ việc nhìn bảng đề xuất rồi gõ "OK" cho nhanh; nếu tên nào chưa ưng ý Anh/Chị sẽ báo chỉnh lại sau.
-- Mẩu mơ hồ hoặc thiếu: đưa vào mục **"Cần Anh/Chị xác nhận"**, không đoán.
-- Thông tin nhạy cảm (mật khẩu, số tài khoản, CCCD, số thẻ): **không đề xuất ghi**, nhắc nên giữ ở nơi an toàn.
-
-### Bước 3. Lập BẢNG ĐỀ XUẤT và DỪNG LẠI XIN DUYỆT (bước bắt buộc)
-In đúng khuôn này, **chưa ghi bất cứ thứ gì**:
-
+### Bước 2. BẢN ĐỒ PHÂN LOẠI (làm đúng một lần, rồi xin OK một lần)
+In bản đồ, **chưa ghi gì**:
 ```
-LƯỢT 1/N · Em đã đọc: [liệt kê nguồn]
+TIẾN ĐỘ: 10% toàn bộ · Khảo sát xong · 0 câu hỏi chờ · Tiếp theo: Anh/Chị gõ OK
 
-| # | Thông tin (tóm tắt) | Đưa vào ngăn / file | Từ khóa |
-| 1 | ...                 | 02 / danh_muc_san_pham_va_bang_gia.md | giá, gói cơ bản |
-
-ĐỔI TÊN FILE ẢNH / VIDEO / TÀI LIỆU (em đã xem nội dung và đề xuất sẵn):
-| # | File gốc | Tên mới em đề xuất | Nội dung em nhìn thấy | Cất vào |
-| A1 | IMG_9382.jpg | 2026-11-21_san-pham_banner-khoa-hoc.jpg | Ảnh banner khóa học | 06/anh/ |
-| V1 | zalo_01.mp4 | 2026-11-21_thuong-hieu_video-gioi-thieu.mp4 | Video giới thiệu sản phẩm | 06/video/ |
-
-CẦN ANH/CHỊ XÁC NHẬN: [câu hỏi nếu có]
-
-Anh/Chị đồng ý chứ?
-• Gõ "OK" để em ghi toàn bộ
-• Gõ "OK trừ số 2, 5" hoặc "sửa số 3: ..." để chỉnh
-• Gõ "bỏ" để em bỏ qua lượt này
+BẢN ĐỒ PHÂN LOẠI (từ: <nguồn>)
+| Nhóm tệp (số tệp, dung lượng) | Đưa vào ngăn | Ngăn con em đề xuất tạo | Cách xử lý (đọc ghi nội dung / chép gốc / chỉ ghi đường dẫn) |
+Tệp nhạy cảm em không mở: <tên>
+Ước tính: N tệp, X lô (mỗi lô ≤ 20 tệp hoặc một chủ đề)
+Câu hỏi trước khi chạy (tối đa 3): ...
+Anh/Chị gõ "OK" để em chạy hết; hoặc "sửa ...", "bỏ nhóm ..."
 ```
-- **Không bao giờ** ghi, đổi tên hay di chuyển file trước khi Anh/Chị trả lời đồng ý.
+- Ngăn đích: 01 cá nhân/thương hiệu · 02 sản phẩm/giá · 03 khách hàng/FAQ · 04 giọng văn · 05 quy trình · 06 media và tài liệu gốc. Việc cần làm, lịch hẹn thì đưa vào `09_CONG_VIEC_VA_LICH/` đúng khuôn cột của sổ.
+- **Nhiều thương hiệu:** tạo ngăn con theo thương hiệu bên trong từng ngăn 01–05, ví dụ `02_SAN_PHAM_VA_BANG_GIA/<ten-thuong-hieu>/` (tên chữ thường, không dấu, nối gạch ngang). Phần cá nhân của chủ sở hữu dùng chung, để ở ngăn 01 gốc.
+- Học viên gõ **OK một lần cho cả bản đồ**; sau đó không hỏi duyệt từng lô.
 
-### Bước 4. Ghi sau khi được duyệt
-- **Ghi vào file `.md`**: thêm mục mới ở cuối phần liên quan, theo khuôn:
-  `### [yyyy-mm-dd] Tiêu đề ngắn` · `Nguồn: tên file hoặc link` · các gạch đầu dòng nội dung. Giữ nguyên số liệu, giá, tên riêng.
-- **Cập nhật thông tin cũ**: không xóa. Gạch bỏ dòng cũ `~~...~~` kèm "(thay bằng bản ngày yyyy-mm-dd)", rồi ghi dòng mới.
-- **Tên file media chuẩn**: `yyyy-mm-dd_nhom_mo-ta-ngan.duoi`. Chữ thường, không dấu, nối bằng gạch ngang, nhóm là một trong `ca-nhan`, `thuong-hieu`, `san-pham`, `bang-gia`, `khach-hang`, `giong-van`, `quy-trinh`, `khac`. Trùng tên thì thêm `-02`.
-- **File gốc** sau khi xử lý: chuyển (không xóa) vào `06_KHO_MEDIA_VA_TAI_LIEU_GOC/anh/`, `video/` hoặc `tai-lieu-goc/` theo loại. Nội dung chat hoặc link đã bóc: lưu bản gốc thành `yyyy-mm-dd_nguon-chat_mo-ta.md` trong `tai-lieu-goc/` để truy vết.
-- **Thẻ ở đầu mỗi file `.md`**: cập nhật `cap_nhat` và bổ sung `tu_khoa`.
-- **Cập nhật `INDEX.md`**: dòng của file (mô tả, từ khóa, ngày, trạng thái "Đã có dữ liệu"), thêm từ khóa mới vào Bảng từ khóa, thêm ảnh/video mới vào Sổ media.
-- **Ghi `NHAT_KY_PHAN_LOAI.md`**: ngày, lượt, nguồn đã xử lý, ghi vào đâu, mục chờ xác nhận.
+### Bước 3. Tự chạy theo lô
+- Mỗi lô tối đa 20 tệp hoặc một chủ đề. Mỗi lô: đọc, bóc tách thành mẩu thông tin, ghi vào đúng ngăn/tệp (khuôn mục Bước 4), cập nhật INDEX, nhật ký.
+- **Đầu mỗi báo cáo lô** là khối TIẾN ĐỘ (tối đa 4 dòng): % toàn bộ, % lô đang làm, số câu hỏi chờ, việc tiếp theo.
+- **Chỉ DỪNG hỏi ngay** khi gặp: (1) giá hoặc chính sách MÂU THUẪN với bản đã có trong bộ não; (2) thông tin nhạy cảm; (3) chuyện đời tư/gia đình. Hỏi từng câu, kèm đề xuất của em.
+- **Chỗ không chắc khác:** KHÔNG dừng. Ghi vào `00_HOP_THU_NHAP/CAU_HOI_CHO.md` (mỗi câu một dòng: số thứ tự, câu hỏi, nguồn, đề xuất của em), làm tiếp. Hết các lô thì hỏi gộp một lượt cuối, từng câu một, kèm đề xuất.
+- Sau mỗi lô lưu trạng thái vào `00_HOP_THU_NHAP/TIEN_DO_NAP.md`: nguồn, đường dẫn bản đồ đã duyệt (chép bản đồ vào tệp), lô đã xong, lô còn lại, ngày giờ. Bị gián đoạn thì lần sau Anh/Chị gõ "nạp tiếp" là làm tiếp. Nạp xong hoàn toàn thì ghi "HOÀN TẤT" ở đầu tệp.
 
-### Bước 5. Báo xong và hỏi bước tiếp
-- Báo ngắn: "Xong lượt X/N. Đã lưu M mẩu thông tin vào [các ngăn]. Đã đổi tên K file."
-- Còn lượt sau: "Còn Y nguồn. Em làm tiếp lượt X+1 nhé?" (Anh/Chị gõ "tiếp tục").
-- Hết nguồn: tóm tắt 3 dòng bộ não hiện có, nêu **mục còn thiếu** (ngăn nào còn trống), rồi gợi ý **3 việc thử ngay** để thấy sức mạnh (ví dụ: "Viết 1 bài đăng Facebook đúng giọng của Anh/Chị", "Soạn tin nhắn báo giá cho khách", "Tóm tắt Anh/Chị là ai trong 5 dòng để dùng làm giới thiệu").
-- Nhắc: hôm sau chỉ cần nhắn **"phân loại cho tôi vào bộ não"**, em sẽ đọc và xếp tiếp.
+### Bước 4. Cách ghi
+- **Tệp `.md` trong ngăn:** thêm mục ở cuối phần liên quan: `### [yyyy-mm-dd] Tiêu đề ngắn` · `Nguồn: tên tệp/đường dẫn/link` · các gạch đầu dòng. Giữ nguyên số liệu, giá, tên riêng. Cập nhật thẻ `cap_nhat`, `tu_khoa` đầu tệp (nếu tệp có thẻ).
+- **Cập nhật thông tin cũ:** không xóa. Gạch bỏ `~~dòng cũ~~` kèm "(thay bằng bản ngày yyyy-mm-dd)", rồi ghi dòng mới.
+- **Chép bản gốc:** văn bản, PDF, Excel nhỏ (≤ 50 MB): chép MỘT bản vào `06_KHO_MEDIA_VA_TAI_LIEU_GOC/tai-lieu-goc/` với tên chuẩn (dưới đây). **Ảnh, video và mọi tệp > 50 MB: để NGUYÊN chỗ cũ**, không chép; chỉ ghi đường dẫn gốc vào Sổ media của `INDEX.md` (cột "Nằm ở"). Tệp trong hộp thư 00 thì chuyển (không xóa) vào `06_.../anh/`, `video/`, `tai-lieu-goc/` như v2.
+- **Tên chuẩn:** `yyyy-mm-dd_nhom_mo-ta-ngan.duoi`; chữ thường, không dấu, nối bằng gạch ngang; nhóm ∈ `ca-nhan`, `thuong-hieu`, `san-pham`, `bang-gia`, `khach-hang`, `giong-van`, `quy-trinh`, `khac`. Trùng tên thì thêm `-02`. Ảnh/video: tự mở xem nội dung và tự đặt tên + mô tả một dòng, không bắt Anh/Chị nghĩ tên.
+- **Ngăn con tự đề xuất** khi một ngăn có hơn khoảng 15 mục hoặc có nhóm rõ ràng. Tạo xong ghi vào bảng "Ngăn con" của `INDEX.md`.
+- **Cập nhật `INDEX.md` (phần ngoài khối BO-NAO):** dòng tệp (mô tả, từ khóa, ngày, trạng thái "Đã có dữ liệu"), Bảng từ khóa, Sổ media (có cột "Nằm ở"), Mục còn thiếu, dòng "Cập nhật lần cuối". Không sửa trong khối BO-NAO.
+- **Nhật ký:** mỗi lần nạp thêm một dòng vào `NHAT_KY_PHAN_LOAI.md` (ngày, lượt/lô, nguồn, đã ghi vào đâu, còn chờ xác nhận).
+
+### Bước 5. Báo xong
+- Tóm tắt 3 dòng: đã nạp gì, ngăn nào còn trống, số câu hỏi gộp.
+- Hỏi gộp các câu trong `CAU_HOI_CHO.md` (từng câu, kèm đề xuất), ghi câu trả lời vào đúng ngăn, đánh dấu câu đã xong.
+- Gợi ý 3 việc thử ngay (viết một bài đúng giọng, soạn tin báo giá, tóm tắt "Anh/Chị là ai" trong 5 dòng).
 
 ## 4. ĐẦU RA VÀ LUẬT CẤM (Output)
-**Đầu ra:** bảng đề xuất rõ ràng mỗi lượt; file `.md` có thẻ từ khóa; media đặt tên chuẩn; `INDEX.md` và `NHAT_KY_PHAN_LOAI.md` luôn khớp thực tế.
+**Đầu ra:** bản đồ rõ ràng (một lần), báo cáo lô có TIẾN ĐỘ %, tệp `.md` có từ khóa, `INDEX.md`, `NHAT_KY_PHAN_LOAI.md`, `TIEN_DO_NAP.md` luôn khớp thực tế.
 
 **Cấm tuyệt đối:**
-1. Ghi, đổi tên, di chuyển khi chưa được duyệt.
-2. Làm một lúc tất cả nguồn, bỏ qua việc chia lượt.
-3. Bịa số liệu, giá, tên riêng hoặc suy diễn thành sự thật.
-4. Xóa dữ liệu cũ hoặc file gốc.
-5. Tự ghi thông tin nhạy cảm.
-6. Dùng văn mẫu sáo rỗng khi viết nội dung vào ngăn giọng văn: chỉ chép câu chữ thật của chủ sở hữu.
+1. Ghi, đổi tên, di chuyển, xóa bất cứ thứ gì trong thư mục nguồn của Anh/Chị.
+2. Ghi vào `08_XUONG_VIDEO/`, `10_NHAN_SU_SO/`, `.may-video/`; sửa khối `XUONG-VIDEO`, `NHAN-SU-SO` trong `CLAUDE.md`, `AGENTS.md`, `INDEX.md`.
+3. Ghi bản đồ hoặc bắt đầu nạp trước khi Anh/Chị gõ OK.
+4. Bịa số liệu, giá, tên riêng; suy diễn thành sự thật.
+5. Xóa dữ liệu cũ hoặc tệp gốc (chỉ gạch bỏ kèm ngày).
+6. Mở/chép nội dung tệp nhạy cảm; tự ghi thông tin nhạy cảm vào bộ não.
+7. Dùng văn mẫu sáo rỗng khi viết ngăn giọng văn: chỉ chép câu chữ thật của chủ sở hữu.
+8. Tạo ngăn `07_...` hoặc `08_...` (dành cho bộ cài khác).
